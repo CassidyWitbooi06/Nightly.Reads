@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17100d">
+  <title>Nightly Reads</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--ink:#17100d;--panel:#211811;--panel2:#2b1f17;--gold:#d7b66f;--cream:#f5efdf;--muted:#b6a998;--line:#46372a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:"DM Sans",sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:rgba(23,16,13,.95);backdrop-filter:blur(12px);z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+    .brand strong{font-family:"Cormorant Garamond",serif;font-size:24px}.brand small{display:block;color:var(--muted);letter-spacing:.18em;font-size:9px;margin-top:-2px}
+    nav{display:flex;align-items:center;gap:24px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a.active,nav a:hover{color:var(--gold)}
+    .outline,.primary{border-radius:999px;padding:11px 18px;font-weight:700}.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}.primary{border:0;background:var(--gold);color:#24170d}
+    .hero{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:70px 8vw;overflow:hidden;background:radial-gradient(circle at 75% 50%,rgba(215,182,111,.12),transparent 28%),linear-gradient(135deg,#17100d 65%,#211811)}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700}.hero h1{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:.92;margin:18px 0 22px;max-width:650px}.hero h1 em{color:var(--gold);font-weight:500}
+    .hero p{max-width:540px;color:var(--muted);line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:30px}.hero-actions button{padding:14px 22px}
+    .hero-art{height:410px;display:flex;align-items:center;justify-content:center;position:relative}.moon{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,#d8c99a,#8f7550);box-shadow:0 0 100px rgba(215,182,111,.16);position:absolute}
+    .feature-book{width:220px;height:310px;position:relative;z-index:2;transform:rotate(6deg);border-radius:4px 12px 12px 4px;background:linear-gradient(145deg,#352316,#16100d);border:1px solid #745a39;box-shadow:-18px 24px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px}
+    .feature-book:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:#806c48}.feature-book small{letter-spacing:.24em;color:var(--gold);font-size:9px}.feature-book b{font-family:"Cormorant Garamond",serif;font-size:36px;margin:20px 0}.feature-book span{font-size:10px;color:var(--muted)}
+    main{max-width:1180px;margin:auto;padding:70px 24px 100px}.section-head{display:flex;justify-content:space-between;align-end;gap:20px;margin-bottom:28px}.section-head h2{font-family:"Cormorant Garamond",serif;font-size:42px;margin:0}.section-head p{color:var(--muted);margin:8px 0 0}
+    .filters{display:flex;gap:8px;margin-bottom:24px}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px}.chip.active{background:var(--gold);border-color:var(--gold);color:#24170d}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.book{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden;transition:.25s}.book:hover{transform:translateY(-5px);border-color:#806c48}.cover{height:280px;position:relative;padding:30px 22px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--cover);overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 12%,transparent 88%,rgba(0,0,0,.25));}
+    .cover-content{position:relative;z-index:1}.cover small{color:#d7c58f;letter-spacing:.2em}.cover h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:.95;margin:36px 0 14px}.cover span{font-size:10px;color:#cfbea1}.book-info{padding:16px}.book-info h3{font-family:"Cormorant Garamond",serif;font-size:21px;margin:0 0 4px}.book-info p{color:var(--muted);font-size:12px;margin:0}.book-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.book-meta b{color:var(--gold)}.book-meta button{border:0;background:transparent;color:var(--cream);font-size:18px}
+    .join{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);padding:60px 8vw;text-align:center}.join h2{font-family:"Cormorant Garamond",serif;font-size:48px;margin:10px 0}.join p{color:var(--muted)}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:30px auto 0}.plan{border:1px solid var(--line);border-radius:14px;padding:28px;text-align:left}.plan.featured{border-color:var(--gold);background:#2a2018}.plan h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0}.price{font-size:34px;font-weight:700;margin:18px 0}.price small{font-size:12px;color:var(--muted)}.plan ul{list-style:none;padding:0;color:var(--muted);font-size:13px;line-height:2}.plan li:before{content:"✓ ";color:var(--gold)}.plan button{width:100%;margin-top:12px}
+    footer{padding:34px 5vw;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+    .modal{display:none;position:fixed;inset:0;background:rgba(8,5,4,.82);z-index:50;padding:24px;overflow:auto}.modal.open{display:grid;place-items:center}.dialog{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}.dialog h2{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0 0 8px}.dialog p{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}input,textarea{width:100%;border:1px solid var(--line);background:#17100d;color:var(--cream);border-radius:8px;padding:12px}textarea{min-height:100px}.dialog-actions{display:flex;gap:8px;margin-top:18px}.dialog-actions button{flex:1}
+    .reader{display:none;position:fixed;inset:0;background:#eee7d3;color:#201915;z-index:60}.reader.open{display:flex;flex-direction:column}.reader-head{height:64px;background:#17100d;color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.reader-head button{border:0;background:transparent;color:var(--cream)}.page{width:min(680px,100%);margin:auto;flex:1;overflow:auto;padding:60px 48px;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.8;white-space:pre-wrap}.reader-tools{display:flex;justify-content:center;gap:8px;padding:12px;background:#17100d}.reader-tools button{border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:999px;padding:8px 12px}
+    @media(max-width:900px){nav a{display:none}.hero{grid-template-columns:1fr;padding:55px 24px}.hero h1{font-size:58px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}.topbar{padding:0 20px}}
+    @media(max-width:540px){.hero h1{font-size:46px}.grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:210px;padding:18px}.cover h3{font-size:23px}.section-head{align-items:flex-start}.section-head h2{font-size:34px}.hero-actions{flex-direction:column}.topbar .outline{padding:9px 12px}.page{padding:40px 24px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">☾</span><span><strong>Nightly Reads</strong><small>DARK ACADEMIA</small></span></a>
+    <nav>
+      <a class="active" href="#library">Library</a>
+      <a href="#membership">Membership</a>
+      <a href="#" id="accountLink">My Account</a>
+      <button class="outline" id="signInBtn">Sign in</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow">Stories for the hours between</div>
+      <h1>Read until <em>the world sleeps.</em></h1>
+      <p>Atmospheric thrillers, dark romance, horror and mysteries waiting between the covers.</p>
+      <div class="hero-actions"><button class="primary" onclick="document.querySelector('#library').scrollIntoView()">Explore the library</button><button class="outline" onclick="openJoin()">Join Nightly Reads</button></div>
+    </div>
+    <div class="hero-art"><div class="moon"></div><article class="feature-book"><small>A NIGHTLY READ</small><b>The Obsidian<br>Manuscript</b><span>E. VANE · NEW RELEASE</span></article></div>
+  </section>
+
+  <main id="library">
+    <div class="section-head"><div><div class="eyebrow">Curated collection</div><h2>The Library</h2><p id="libraryCount"></p></div><button class="outline" onclick="openJoin()">Get unlimited access</button></div>
+    <div class="filters" id="filters"><button class="chip active" data-filter="All">All stories</button><button class="chip" data-filter="Horror">Horror</button><button class="chip" data-filter="Romance">Romance</button><button class="chip" data-filter="Mystery">Mystery</button></div>
+    <div class="grid" id="bookGrid"></div>
+  </main>
+
+  <section class="join" id="membership">
+    <div class="eyebrow">Choose your reading life</div><h2>One membership. Every story.</h2><p>Read on any device, with no interruptions.</p>
+    <div class="plans">
+      <article class="plan"><h3>Monthly</h3><div class="price">$8 <small>/ month</small></div><ul><li>Full library access</li><li>New releases included</li><li>Cancel anytime</li></ul><button class="outline" onclick="openPayment('Monthly membership',8)">Choose monthly</button></article>
+      <article class="plan featured"><h3>Yearly</h3><div class="price">$80 <small>/ year</small></div><ul><li>Everything in Monthly</li><li>Two months free</li><li>Early access</li></ul><button class="primary" onclick="openPayment('Yearly membership',80)">Choose yearly</button></article>
+      <article class="plan"><h3>Lifetime</h3><div class="price">$149 <small>/ forever</small></div><ul><li>All current and future books</li><li>Exclusive bonus chapters</li><li>Lifetime status</li></ul><button class="outline" onclick="openPayment('Lifetime membership',149)">Choose lifetime</button></article>
+    </div>
+  </section>
+  <footer><span>© <span id="year"></span> Nightly Reads</span><span>Read after dark.</span></footer>
+
+  <div class="modal" id="authModal"><div class="dialog"><h2>Welcome back</h2><p>Create a local reader account or sign in on this device.</p><label>Email address</label><input id="email" type="email" placeholder="reader@example.com"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"><div class="dialog-actions"><button class="primary" onclick="createAccount()">Create account</button><button class="outline" onclick="signIn()">Sign in</button></div><div class="dialog-actions"><button class="outline" onclick="closeModal('authModal')">Close</button></div></div></div>
+
+  <div class="modal" id="paymentModal"><div class="dialog"><h2 id="paymentTitle">Unlock access</h2><p id="paymentText"></p><label>Your name</label><input id="payerName" placeholder="Full name"><label>Email used for your account</label><input id="payerEmail" type="email" placeholder="reader@example.com"><label>Payment reference</label><input id="payerRef" placeholder="Reference or transaction number"><div class="dialog-actions"><button class="primary" onclick="submitPayment()">Submit for review</button><button class="outline" onclick="closeModal('paymentModal')">Cancel</button></div></div></div>
+
+  <div class="reader" id="reader"><div class="reader-head"><button onclick="closeReader()">← Library</button><strong id="readerTitle"></strong><button onclick="toggleBookmark()">Bookmark</button></div><div class="page" id="readerPage"></div><div class="reader-tools"><button onclick="changeFont(-2)">A−</button><button onclick="changeFont(2)">A+</button><button onclick="prevPage()">Previous</button><button onclick="nextPage()">Next</button></div></div>
+
+  <script>
+    const defaultBooks=[
+      {title:"Think of Me",author:"Wren",genre:"Romance",price:5.99,progress:38,color:"linear-gradient(145deg,#3d2822,#17100d)",content:"CHAPTER ONE\n\nThe office was too loud.\n\nNot the phones. Not the printers. Not the people talking.\n\nTheir thoughts.\n\nI wore my headphones with no music, because silence was easier to explain than the truth.\n\nCHAPTER TWO\n\nAt lunch, I ran to the park, found my bench beneath the old elm, and opened my book.\n\nThen he arrived.\n\nA stranger, a colleague, a question with a voice I had never heard before."},
+      {title:"My Little Butterfly",author:"Wren",genre:"Romance",price:4.99,progress:12,color:"linear-gradient(145deg,#5a392b,#1a100d)",content:"CHAPTER ONE\n\nThe garden kept its secrets behind glass, where frost clung to the panes like lace.\n\nCHAPTER TWO\n\nEvery evening, the light in the west window appeared exactly at dusk.\n\nAnd every evening, she watched from the library stairs."},
+      {title:"The Obsidian Manuscript",author:"E. Vane",genre:"Mystery",price:6.99,progress:0,color:"linear-gradient(145deg,#26303b,#100d10)",content:"CHAPTER ONE\n\nAt midnight, the letters began to move.\n\nCHAPTER TWO\n\nThe librarian had warned Mara never to open the manuscript beneath a full moon.\n\nShe had never been good at warnings."},
+      {title:"House of Hollow Hours",author:"M. Vale",genre:"Horror",price:5.99,progress:0,color:"linear-gradient(145deg,#3c2628,#100c0d)",content:"CHAPTER ONE\n\nThe clock in the hall struck thirteen.\n\nCHAPTER TWO\n\nThat was when the house remembered its first tenant."}
+    ];
+    let books=JSON.parse(localStorage.getItem("nightlyBooks")||"null")||defaultBooks;
+    let user=JSON.parse(localStorage.getItem("nightlyUser")||"null");
+    let member=localStorage.getItem("nightlyMember")==="true";
+    let currentBook=0,currentPage=0,fontSize=21,pages=[];
+    function price(v){return v===0?"Free":"$"+v.toFixed(2)}
+    function render(filter="All"){
+      const visible=books.filter(b=>filter==="All"||b.genre===filter);
+      document.querySelector("#libraryCount").textContent=visible.length+" stories · Read after dark";
+      document.querySelector("#bookGrid").innerHTML=visible.map(b=>{
+        const i=books.indexOf(b),locked=b.price>0&&!member&&!localStorage.getItem("unlock:"+b.title);
+        return `<article class="book" onclick="openBook(${i})"><div class="cover" style="--cover:${b.color}"><div class="cover-content"><small>A NIGHTLY READ</small><h3>${b.title}</h3><span>${b.author.toUpper?b.author.toUpperCase():b.author}</span></div></div><div class="book-info"><h3>${b.title}</h3><p>${b.genre} · ${locked?"Member edition":"Unlocked"}</p><div class="book-meta"><b>${locked?price(b.price):"Unlocked"}</b><button aria-label="Open ${b.title}">→</button></div></div></article>`;
+      }).join("");
+    }
+    document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));ch.classList.add("active");render(ch.dataset.filter)});
+    function openBook(i){
+      const b=books[i],locked=b.price>0&&!member&&!localStorage.getItem("unlock:"+b.title);
+      if(locked){openPayment("Unlock "+b.title,b.price,b.title);return}
+      currentBook=i;const text=b.content;pages=[];for(let n=0;n<text.length;n+=850)pages.push(text.slice(n,n+850));currentPage=0;document.querySelector("#reader").classList.add("open");showPage()
+    }
+    function showPage(){const b=books[currentBook];document.querySelector("#readerTitle").textContent=b.title;const page=document.querySelector("#readerPage");page.textContent=pages[currentPage]||"";page.style.fontSize=fontSize+"px"}
+    function closeReader(){document.querySelector("#reader").classList.remove("open")}
+    function nextPage(){if(currentPage<pages.length-1){currentPage++;showPage()}}function prevPage(){if(currentPage>0){currentPage--;showPage()}}
+    function changeFont(n){fontSize=Math.max(16,Math.min(30,fontSize+n));showPage()}function toggleBookmark(){alert("Bookmark saved for "+books[currentBook].title)}
+    function openJoin(){document.querySelector("#membership").scrollIntoView()}
+    function openModal(id){document.querySelector("#"+id).classList.add("open")}
+    function closeModal(id){document.querySelector("#"+id).classList.remove("open")}
+    document.querySelector("#signInBtn").onclick=()=>openModal("authModal");
+    document.querySelector("#accountLink").onclick=e=>{e.preventDefault();openModal("authModal")}
+    function createAccount(){const email=document.querySelector("#email").value.trim().toLower(),pass=document.querySelector("#password").value;if(!email.includes("@")||pass.length<6)return alert("Enter a valid email and a 6-character password.");const users=JSON.parse(localStorage.getItem("nightlyUsers")||"{}");if(users[email])return alert("This account already exists. Choose Sign in.");users[email]={password:pass};localStorage.setItem("nightlyUsers",JSON.stringify(users));signIn()}
+    function signIn(){const email=document.querySelector("#email").value.trim().toLower(),pass=document.querySelector("#password").value,users=JSON.parse(localStorage.getItem("nightlyUsers")||"{}");if(!users[email]||users[email].password!==pass)return alert("Account not found or password is incorrect.");user={email};localStorage.setItem("nightlyUser",JSON.stringify(user));document.querySelector("#signInBtn").textContent=email.split("@")[0];closeModal("authModal")}
+    let pending=null;
+    function openPayment(title,amount,bookTitle){pending={title,amount,bookTitle};document.querySelector("#paymentTitle").textContent=title;document.querySelector("#paymentText").textContent="$"+amount.toFixed(2)+" · Submit your payment reference for admin approval.";if(user)document.querySelector("#payerEmail").value=user.email;openModal("paymentModal")}
+    function submitPayment(){const name=document.querySelector("#payerName").value.trim(),email=document.querySelector("#payerEmail").value.trim(),ref=document.querySelector("#payerRef").value.trim();if(!name||!email||!ref)return alert("Please complete all payment fields.");const payments=JSON.parse(localStorage.getItem("nightlyPayments")||"[]");payments.unshift({name,email,ref,title:pending.title,amount:pending.amount,status:"Pending",date:new Date().toISOString()});localStorage.setItem("nightlyPayments",JSON.stringify(payments));alert("Payment submitted for review.");closeModal("paymentModal")}
+    if(user)document.querySelector("#signInBtn").textContent=user.email.split("@")[0];
+    document.querySelector("#year").textContent=new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
